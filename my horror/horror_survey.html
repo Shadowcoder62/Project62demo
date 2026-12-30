@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Special+Elite&display=swap');
+
+    html {
+      background-color: black;
+      color: white;
+      font-family: 'Special Elite', monospace;
+      font-size: 35px;
+    }
+
+    body {
+      text-align: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    button {
+      width: 170px;
+      height: 60px;
+      font-size: 35px;
+      font-family: 'Special Elite', monospace;
+      margin: 10px;
+      cursor: pointer;
+      border-radius: 15px;
+      background: #050505;
+      color: #777;
+      border: 1px solid #333;
+      transition: 0.15s;
+      letter-spacing: 2px;
+    }
+
+    button:hover {
+      background: #080000;
+      color: #b00000;
+      border-color: #700000;
+      box-shadow: 0 0 3px #700000;
+      transform: translateY(-2px);
+      letter-spacing: 4px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .glitch {
+      animation: glitch 0.3s;
+    }
+
+    @keyframes glitch {
+      0% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    /* FULL-SCREEN MONSTER */
+
+    #jumpscare {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: black;
+      color: red;
+      text-align: center;
+      z-index: 999;
+    }
+
+    #jumpscare img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #jumpscare h1 {
+      position: relative;
+      z-index: 1;
+      margin-top: 80vh;
+      font-size: 40px;
+    }
+
+    .shake {
+      animation: screenShake 0.4s;
+    }
+
+    @keyframes screenShake {
+      0% {
+        transform: translate(0, 0);
+      }
+
+      20% {
+        transform: translate(-12px, 8px);
+      }
+
+      40% {
+        transform: translate(12px, -8px);
+      }
+
+      60% {
+        transform: translate(-10px, -5px);
+      }
+
+      80% {
+        transform: translate(10px, 5px);
+      }
+
+      100% {
+        transform: translate(0, 0);
+      }
+    }
+
+    /* SCREEN FLICKER */
+
+    .flicker {
+      animation: flicker 0.15s infinite;
+    }
+
+    @keyframes flicker {
+      0% {
+        opacity: 1;
+      }
+
+      25% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 0.8;
+      }
+
+      75% {
+        opacity: 0.2;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    /* BUTTON FLICKER */
+
+    .buttons.flicker button {
+      animation: buttonFlicker 0.15s infinite;
+    }
+
+    @keyframes buttonFlicker {
+      0% {
+        opacity: 1;
+        background: #050505;
+      }
+
+      25% {
+        opacity: 0.2;
+        background: #300000;
+      }
+
+      50% {
+        opacity: 0.8;
+        background: #050505;
+      }
+
+      75% {
+        opacity: 0.3;
+        background: #500000;
+      }
+
+      100% {
+        opacity: 1;
+        background: #050505;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>PROJECT 62</h1>
+  <h2 id="question">Shall We Start?</h2>
+
+  <div class="buttons">
+    <button onclick="changeQuestion()">YES</button>
+    <button onclick="refuse()">NO</button>
+  </div>
+
+  <div id="jumpscare">
+    <img src="demon.png" alt="A fictional horror figure">
+    <h1>YOU WERE EXPECTED.</h1>
+  </div>
+</body>
+
+<script>
+  let questions = [
+    "Do you enjoy being alone?",
+    "Do you prefer the night?",
+    "Do you believe in ghosts?",
+    "Do you sleep with your door closed?",
+    "Have you ever had a strange dream?",
+    "Have you ever felt watched?",
+    "Have you heard noises when nobody was home?",
+    "Have you ever noticed something move by itself?",
+    "Do you sometimes forget what you were doing?",
+    "Have you ever seen a screen glitch unexpectedly?",
+    "Do you feel someone is behind you?",
+    "Are you sure you're alone right now?",
+    "Have you seen this survey before?",
+    "Did the previous question make you uncomfortable?",
+    "Do you want to continue?",
+    "Are you still reading?",
+    "Did your screen just flicker?",
+    "Do you trust this website?",
+    "Are your answers being recorded?",
+    "Would you believe me if I said you were expected?"
+  ];
+
+  let number = -1;
+
+  function changeQuestion() {
+    number++;
+
+    if (number < questions.length) {
+      document.getElementById("question").innerText =
+        questions[number];
+
+      if ((number + 1) % 2 === 0) {
+        document.body.classList.add("glitch");
+
+        setTimeout(() => {
+          document.body.classList.remove("glitch");
+        }, 300);
+      }
+
+    } else {
+      document.getElementById("jumpscare").style.display = "block";
+
+      document.body.classList.add("shake");
+    }
+  }
+
+  function refuse() {
+    if (number === 0 || number === 14) {
+      document.getElementById("question").innerText =
+        "YOU DON'T GET TO LEAVE.";
+
+      document.body.classList.add("shake");
+
+      setTimeout(() => {
+        document.body.classList.remove("shake");
+        document.getElementById("question").innerText =
+          "PLEASE CONTINUE.";
+      }, 2000);
+
+    } else {
+      changeQuestion();
+    }
+
+    document.body.classList.add("flicker");
+
+    setTimeout(() => {
+      document.body.classList.remove("flicker");
+    }, 1500);
+  }
+
+
+</script>
+
+</html>
